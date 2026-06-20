@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundVibe - Music Streaming Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>SoundVibe Loading...</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 8V28M16 14V24M24 12V26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>SoundVibe</span>
+                </div>
+                <button id="sidebarToggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="home">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span>Home</span>
+                </button>
+
+                <button class="nav-item" data-section="explore">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <span>Explore</span>
+                </button>
+
+                <button class="nav-item" data-section="playlists">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 5 7 13 17 13"></polyline>
+                    </svg>
+                    <span>Playlists</span>
+                </button>
+
+                <button class="nav-item" data-section="favorites">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span>Favorites</span>
+                </button>
+
+                <button class="nav-item" data-section="recent">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Recently Played</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-nav">
+                <div class="nav-left">
+                    <button id="navToggle" class="nav-toggle" style="display: none;">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <h1 id="pageTitle">Home</h1>
+                </div>
+
+                <div class="nav-center">
+                    <div class="search-container">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-input" 
+                            placeholder="Search songs, artists, playlists..."
+                            aria-label="Search"
+                        >
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="nav-right">
+                    <button id="newPlaylistBtn" class="btn-primary-small" title="Create Playlist">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        New Playlist
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="page-content">
+                <!-- Home Section -->
+                <section id="homeSection" class="section active">
+                    <!-- Hero Banner -->
+                    <div class="hero-banner">
+                        <div class="hero-content">
+                            <h2>Welcome to SoundVibe</h2>
+                            <p>Discover your next favorite song</p>
+                            <button class="btn-primary" id="playRandomBtn">Play Random</button>
+                        </div>
+                        <div class="hero-gradient"></div>
+                    </div>
+
+                    <!-- Featured Playlists -->
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3>Featured Playlists</h3>
+                            <button class="view-all-btn">View All →</button>
+                        </div>
+                        <div id="featuredPlaylists" class="cards-grid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Trending Section -->
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3>Trending Now</h3>
+                            <button class="view-all-btn">View All →</button>
+                        </div>
+                        <div id="trendingSection" class="cards-grid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Recently Played -->
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3>Recently Played</h3>
+                            <button class="view-all-btn" data-clear="recently">Clear</button>
+                        </div>
+                        <div id="recentlyPlayedGrid" class="cards-grid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Top Artists -->
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3>Top Artists</h3>
+                        </div>
+                        <div id="topArtists" class="artists-grid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Recommended Section -->
+                    <div class="section-container">
+                        <div class="section-header">
+                            <h3>Recommended For You</h3>
+                        </div>
+                        <div id="recommendedSection" class="cards-grid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Explore Section -->
+                <section id="exploreSection" class="section">
+                    <div class="explore-header">
+                        <h2>Explore Music</h2>
+                        <div class="genre-filters" id="genreFilters">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div id="explorerContent" class="cards-grid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Playlists Section -->
+                <section id="playlistsSection" class="section">
+                    <div class="playlists-header">
+                        <h2>My Playlists</h2>
+                        <button class="btn-primary" id="createPlaylistBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Create Playlist
+                        </button>
+                    </div>
+                    <div id="playlistsList" class="cards-grid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Favorites Section -->
+                <section id="favoritesSection" class="section">
+                    <div class="section-header">
+                        <h2>Favorite Songs</h2>
+                        <span id="favoritesCount" class="section-count"></span>
+                    </div>
+                    <div id="favoritesList" class="songs-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Recently Played Section (Full Page) -->
+                <section id="recentSection" class="section">
+                    <div class="section-header">
+                        <h2>Recently Played</h2>
+                        <button class="btn-secondary" id="clearRecent">Clear All</button>
+                    </div>
+                    <div id="recentFullList" class="songs-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </section>
+            </main>
+
+            <!-- Scroll to Top Button -->
+            <button id="scrollTopBtn" class="scroll-top-btn" title="Scroll to Top">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+            </button>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>About SoundVibe</h4>
+                        <p>Your ultimate music streaming experience with curated playlists and personalized recommendations.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#explore">Explore</a></li>
+                            <li><a href="#playlists">Playlists</a></li>
+                            <li><a href="#favorites">Favorites</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon" title="Facebook">f</a>
+                            <a href="#" class="social-icon" title="Twitter">𝕏</a>
+                            <a href="#" class="social-icon" title="Instagram">📷</a>
+                            <a href="#" class="social-icon" title="YouTube">▶</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 SoundVibe. All rights reserved. | Created with ❤️ by CodeAlpha</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Mini Player (Fixed at Bottom) -->
+    <div class="mini-player">
+        <div class="player-background">
+            <div class="player-blur"></div>
+        </div>
+
+        <div class="player-container">
+            <!-- Left: Album Art & Song Info -->
+            <div class="player-left">
+                <div class="album-art-mini">
+                    <img id="albumArtMini" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%23333' width='200' height='200'/%3E%3Ccircle cx='100' cy='100' r='60' fill='%23666'/%3E%3Ccircle cx='100' cy='100' r='20' fill='%23333'/%3E%3C/svg%3E" alt="Album Art">
+                </div>
+                <div class="song-info-mini">
+                    <p class="song-title-mini">No song playing</p>
+                    <p class="song-artist-mini">Select a song to play</p>
+                </div>
+            </div>
+
+            <!-- Center: Controls -->
+            <div class="player-center">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <span id="currentTime" class="time">0:00</span>
+                    <div class="progress-bar-wrapper">
+                        <input 
+                            type="range" 
+                            id="progressBar" 
+                            class="progress-bar" 
+                            min="0" 
+                            max="100" 
+                            value="0"
+                            aria-label="Song progress"
+                        >
+                    </div>
+                    <span id="duration" class="time">0:00</span>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <button id="shuffleBtn" class="control-btn" title="Shuffle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 17 23 23 17 23"></polyline>
+                            <polyline points="1 7 1 1 7 1"></polyline>
+                            <path d="M3.51 7a9 9 0 0 1 14.85-4M20.49 17a9 9 0 0 1-14.85 4"></path>
+                        </svg>
+                    </button>
+
+                    <button id="prevBtn" class="control-btn" title="Previous">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="19 5 9 12 19 19 19 5"></polygon>
+                            <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line>
+                        </svg>
+                    </button>
+
+                    <button id="playBtn" class="control-btn play-large" title="Play/Pause">
+                        <svg class="play-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <svg class="pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                    </button>
+
+                    <button id="nextBtn" class="control-btn" title="Next">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 5 15 12 5 19 5 5"></polygon>
+                            <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line>
+                        </svg>
+                    </button>
+
+                    <button id="repeatBtn" class="control-btn" title="Repeat">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="17 2 21 6 17 10"></polyline>
+                            <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+                            <polyline points="7 22 3 18 7 14"></polyline>
+                            <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Volume & Additional Controls -->
+            <div class="player-right">
+                <div class="volume-container">
+                    <button id="volumeToggle" class="volume-toggle" title="Mute/Unmute">
+                        <svg class="volume-high" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 5.47A9 9 0 0 1 19 12a9 9 0 0 1-3.46 6.53"></path>
+                            <path d="M19.07 4.93A16 16 0 0 1 23 12a16 16 0 0 1-3.93 7.07"></path>
+                        </svg>
+                        <svg class="volume-low" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        </svg>
+                        <svg class="volume-mute" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
+                    <input 
+                        type="range" 
+                        id="volumeControl" 
+                        class="volume-slider" 
+                        min="0" 
+                        max="100" 
+                        value="70"
+                        aria-label="Volume control"
+                    >
+                </div>
+
+                <button id="lyricsBtn" class="control-btn" title="Show Lyrics">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 5h16M4 15h16M6 10h.01M6 20h.01M10 10h.01M10 20h.01"></path>
+                    </svg>
+                </button>
+
+                <button id="queueBtn" class="control-btn" title="Show Queue">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                </button>
+
+                <button id="fullscreenPlayerBtn" class="control-btn" title="Fullscreen">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lyrics Panel (Hidden by default) -->
+    <div id="lyricsPanel" class="lyrics-panel hidden">
+        <div class="lyrics-header">
+            <h3>Lyrics</h3>
+            <button id="closeLyricsBtn" class="close-btn">✕</button>
+        </div>
+        <div id="lyricsContent" class="lyrics-content">
+            <!-- Populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Queue Panel (Hidden by default) -->
+    <div id="queuePanel" class="queue-panel hidden">
+        <div class="queue-header">
+            <h3>Queue</h3>
+            <button id="closeQueueBtn" class="close-btn">✕</button>
+        </div>
+        <div id="queueContent" class="queue-content">
+            <!-- Populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Fullscreen Player Modal -->
+    <div id="fullscreenPlayer" class="fullscreen-player hidden">
+        <div class="fullscreen-content">
+            <button id="closeFullscreenBtn" class="close-fullscreen">✕</button>
+            
+            <div class="fullscreen-album-art">
+                <img id="albumArtFullscreen" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23333' width='400' height='400'/%3E%3Ccircle cx='200' cy='200' r='120' fill='%23666'/%3E%3Ccircle cx='200' cy='200' r='40' fill='%23333'/%3E%3C/svg%3E" alt="Album Art">
+                <div class="visualizer">
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                </div>
+            </div>
+
+            <div class="fullscreen-info">
+                <h2 id="fullscreenTitle">No song playing</h2>
+                <p id="fullscreenArtist">Select a song to play</p>
+                <p id="fullscreenAlbum"></p>
+            </div>
+
+            <div class="fullscreen-progress">
+                <span id="fullscreenCurrentTime">0:00</span>
+                <input 
+                    type="range" 
+                    id="fullscreenProgress" 
+                    class="progress-bar" 
+                    min="0" 
+                    max="100" 
+                    value="0"
+                    aria-label="Song progress"
+                >
+                <span id="fullscreenDuration">0:00</span>
+            </div>
+
+            <div class="fullscreen-controls">
+                <button id="fullscreenShuffleBtn" class="fullscreen-control-btn">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 17 23 23 17 23"></polyline>
+                        <polyline points="1 7 1 1 7 1"></polyline>
+                        <path d="M3.51 7a9 9 0 0 1 14.85-4M20.49 17a9 9 0 0 1-14.85 4"></path>
+                    </svg>
+                </button>
+
+                <button id="fullscreenPrevBtn" class="fullscreen-control-btn">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="19 5 9 12 19 19 19 5"></polygon>
+                        <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line>
+                    </svg>
+                </button>
+
+                <button id="fullscreenPlayBtn" class="fullscreen-control-btn play-btn-large">
+                    <svg class="play-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <svg class="pause-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                </button>
+
+                <button id="fullscreenNextBtn" class="fullscreen-control-btn">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5 5 15 12 5 19 5 5"></polygon>
+                        <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line>
+                    </svg>
+                </button>
+
+                <button id="fullscreenRepeatBtn" class="fullscreen-control-btn">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="17 2 21 6 17 10"></polyline>
+                        <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+                        <polyline points="7 22 3 18 7 14"></polyline>
+                        <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Playlist Modal -->
+    <div id="playlistModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Playlist</h2>
+                <button id="closePlaylistModal" class="close-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="playlistName">Playlist Name</label>
+                    <input 
+                        type="text" 
+                        id="playlistName" 
+                        placeholder="Enter playlist name..."
+                        maxlength="50"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="playlistDescription">Description (Optional)</label>
+                    <textarea 
+                        id="playlistDescription" 
+                        placeholder="Add a description..."
+                        maxlength="200"
+                        rows="4"
+                    ></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelPlaylistBtn" class="btn-secondary">Cancel</button>
+                <button id="savePlaylistBtn" class="btn-primary">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to Playlist Modal -->
+    <div id="addToPlaylistModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add to Playlist</h2>
+                <button id="closeAddToPlaylistModal" class="close-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="addToPlaylistList" class="add-to-playlist-list">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Playlist Details Modal -->
+    <div id="playlistDetailsModal" class="modal hidden">
+        <div class="modal-content playlist-details-modal">
+            <div class="modal-header">
+                <h2 id="playlistDetailsTitle">Playlist</h2>
+                <button id="closePlaylistDetailsModal" class="close-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="playlistDetailsList" class="songs-list">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
